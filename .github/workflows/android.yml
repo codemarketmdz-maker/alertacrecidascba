@@ -1,95 +1,77 @@
-name: Compilar APK
+
+name: Compilar APK Android
 
 on:
-  push:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
 
 jobs:
-  apk:
+  build:
+    name: Generar APK
     runs-on: ubuntu-latest
+
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Configurar Java
+      - name: Configurar Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
+          cache: gradle
+
+      - name: Verificar Java
+        run: |
+          java -version
+          echo "JAVA_HOME=$JAVA_HOME"
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
 
       - name: Instalar dependencias
-        run: npm install
+        run: npm ci
 
-      - name: Verificar motor JavaScript de Background Runner
-        shell: bash
-        run: |
-          set -euo pipefail
-          echo "Buscando android-js-engine-release.aar dentro del paquete instalado..."
-          AAR="$(find node_modules/@capacitor/background-runner -type f -name android-js-engine-release.aar -print -quit || true)"
-          if [ -z "$AAR" ]; then
-            echo "ERROR: El paquete instalado no contiene android-js-engine-release.aar."
-            echo "Archivos del módulo Android:"
-            find node_modules/@capacitor/background-runner/android -maxdepth 6 -type f -print || true
-            echo "Versión instalada:"
-            npm ls @capacitor/background-runner || true
-            exit 1
-          fi
-          echo "AAR encontrado: $AAR"
-
-      - name: Crear plataforma Android
-        run: npx cap add android
-
-      - name: Preparar archivos de Background Runner
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p www/runners
-          cp background.js www/runners/background.js
+      - name: Preparar aplicación web
+        run: npm run build
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
 
-      - name: Instalar AAR en la carpeta local de Gradle
-        shell: bash
+      - name: Preparar motor JavaScript
         run: |
-          set -euo pipefail
-          AAR="$(find node_modules/@capacitor/background-runner -type f -name android-js-engine-release.aar -print -quit)"
-          DEST="android/app/libs/android-js-engine-release.aar"
-          test -n "$AAR" && test -f "$AAR"
           mkdir -p android/app/libs
-          cp "$AAR" "$DEST"
-          echo "AAR copiado correctamente:"
-          ls -lh "$DEST"
+          AAR=$(find node_modules -name "android-js-engine-release.aar" -print -quit)
+          if [ -n "$AAR" ]; then
+            cp "$AAR" android/app/libs/
+            echo "Motor JavaScript copiado: $AAR"
+          else
+            echo "ERROR: No se encontró android-js-engine-release.aar"
+            find node_modules/@capacitor/background-runner -maxdepth 5 -type f
+            exit 1
+          fi
 
-      - name: Agregar permisos de ubicación
-        shell: bash
+      - name: Dar permisos a Gradle
+        run: chmod +x android/gradlew
+
+      - name: Compilar APK
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('android/app/src/main/AndroidManifest.xml')
-          s = p.read_text()
-          permissions = [
-              '    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />',
-              '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />',
-          ]
-          for permission in permissions:
-              if permission not in s:
-                  s = s.replace('</manifest>', permission + '\n</manifest>')
-          p.write_text(s)
-          print('Permisos de ubicación verificados.')
-          PY
-
-      - name: Compilar APK Debug
-        run: cd android && ./gradlew assembleDebug --stacktrace
+          cd android
+          ./gradlew clean assembleDebug --stacktrace
 
       - name: Publicar APK
         uses: actions/upload-artifact@v4
         with:
-          name: alertacrecidasCBA-apk
+          name: APK-Android-Debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 14
