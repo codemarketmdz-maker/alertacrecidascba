@@ -39,7 +39,7 @@ jobs:
           
 
       - name: Instalar dependencias
-        run: npm ci
+        run: npm install
 
       - name: Preparar aplicación web
         run: npm run build
