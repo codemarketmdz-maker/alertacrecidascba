@@ -2,100 +2,119 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>AlertaCrecidasCBA</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
 <style>
-:root{--bg:#f4f1ea;--fg:#14221f;--mut:#5b6a66;--card:#fff;--line:#d9d3c5;
+:root{--bg:#f4f1ea;--fg:#14221f;--mut:#5b6a66;--card:#fff;--line:#d9d3c5;--tabs:58px;
 --n0:#3a9d5d;--n1:#e3c13b;--n2:#e8812c;--n3:#c8322b;--hl:#fff3a1;--hl-fg:#14221f;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1716;--fg:#e8efe9;--mut:#9fb0ab;--card:#17221f;--line:#2b3936;--hl:#5c4900;--hl-fg:#fff3b0;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-serif}
-header{padding:20px 16px 8px;max-width:1100px;margin:auto}
-h1{font-size:clamp(28px,6vw,48px);font-weight:800;margin:0;letter-spacing:-.02em}
-h1 span{color:var(--n2)}
-.aviso{font-size:13px;color:var(--mut);margin:6px 0 0}
-main{max-width:1100px;margin:auto;padding:8px 16px 24px;display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:860px){main{grid-template-columns:1.2fr 1fr}}
-.col-mapa{display:grid;gap:14px;align-content:start}
-#mapa{height:420px;border-radius:10px;border:1px solid var(--line)}
-.lista{display:grid;gap:8px;align-content:start}
-.b{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:8px;padding:10px 12px}
-.b h3{margin:0;font-size:17px}.b p{margin:4px 0 0;font-size:14px;color:var(--mut)}
-.niv{font-weight:800;color:var(--c)}
-.destacado{background:var(--hl);color:var(--hl-fg);padding:2px 7px;border-radius:6px;font-weight:700;display:inline-block}
-footer{max-width:1100px;margin:auto;padding:0 16px 36px;font-size:13px;color:var(--mut);display:grid;gap:10px}
-.creditos{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg)}
-.cierre{font-size:13px;color:var(--mut);margin:0}
-a{color:inherit}
-.yo{max-width:1100px;margin:auto;padding:0 16px}
-.yo select,.yo button,.btn-mini{font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
-.btn-mini{font-size:12px;padding:4px 8px;margin-left:6px}
-.estado{margin-top:12px;border-radius:12px;padding:16px;background:var(--c);color:#111}
-.estado h2{margin:0;font-size:clamp(24px,5vw,36px)}.estado p{margin:6px 0 0;font-size:17px}
-.estado details{background:rgba(255,255,255,.78);color:#14221f;padding:10px 12px;border-radius:8px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-serif;overflow-wrap:anywhere}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.top{padding:8px 14px 6px;padding-top:calc(8px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.top h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}.top h1 span{color:var(--n2)}
+.sub{font-size:11px;color:var(--mut);text-align:right}
+.mapwrap{position:relative;flex:1;min-height:0}
+#mapa{position:absolute;inset:0}
+#banner{position:absolute;z-index:900;top:8px;left:8px;right:8px;padding:8px 12px;border-radius:10px;font-weight:700;font-size:14px;line-height:1.25;background:var(--c);color:#fff;box-shadow:0 2px 8px #0004;cursor:pointer}
+.cred{font-size:11px;color:var(--mut);text-align:center;padding:6px 10px;border-top:1px solid var(--line)}
+.cred a{color:var(--fg);font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px);position:relative;z-index:1100}
+.tab{background:none;border:0;color:var(--mut);padding:7px 2px 6px;font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.tab span{font-size:22px;line-height:1}.tab.act{color:var(--fg);font-weight:800}
+.sheet{position:fixed;left:0;right:0;bottom:calc(var(--tabs) + env(safe-area-inset-bottom,0px));max-height:74vh;max-height:74dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:16px 16px 0 0;box-shadow:0 -4px 18px #0006;z-index:1000;overflow:hidden}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;font-weight:800;font-size:16px}
+.sheet-h button{border:0;background:var(--card);color:var(--fg);width:32px;height:32px;border-radius:50%;font-size:16px}
+.sheet-b{overflow-y:auto;overflow-x:hidden;padding:0 12px 16px;flex:1;min-height:0}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:2px solid var(--c);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 10px;font:inherit;font-size:13px}
+.chip::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.chip.act{background:var(--c);color:#fff;font-weight:800}.chip.act::before{background:#fff}
+.nota-ubi{font-size:13px;color:var(--mut);margin:0 0 8px}
+.estado{border-radius:12px;padding:14px;background:var(--c);color:#111}
+.estado h2{margin:0;font-size:22px}.estado p{margin:6px 0 0;font-size:15px}
+.estado details{background:rgba(255,255,255,.8);color:#14221f;padding:8px 10px;border-radius:8px;margin-top:8px}
 .dias{display:flex;gap:4px;align-items:flex-end;height:44px;margin-top:8px}
-.dias div{flex:1;background:#1119;border-radius:3px 3px 0 0;min-height:2px;position:relative}
-.dias span{font-size:11px;display:block;text-align:center}
-.senales,.smn-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
-.senales{margin-top:12px}
-.senales h3,.smn-box h3{margin:0 0 8px;font-size:17px}.senales li{margin:4px 0}
-.smn-dias{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
-@media(min-width:560px){.smn-dias{grid-template-columns:repeat(4,1fr)}}
-.smn-dia{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
-.smn-dia strong{display:block;font-size:14px}
-.smn-dia .temp{font-weight:700;font-size:15px;margin-top:2px}
-.smn-dia .desc{font-size:12px;color:var(--mut);margin-top:3px}
+.dias div{flex:1;background:#1119;border-radius:3px 3px 0 0;min-height:2px}
+.dias span{font-size:10px;display:block;text-align:center}
+.senales,.smn-box,.acerca{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+.senales h3,.smn-box h3{margin:0 0 6px;font-size:15px}.senales ul{margin:0;padding-left:18px}.senales li{margin:3px 0}
+.smn-dias{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
+.smn-dia{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--bg)}
+.smn-dia strong{display:block;font-size:13px}.smn-dia .temp{font-weight:700;font-size:14px;margin-top:2px}.smn-dia .desc{font-size:12px;color:var(--mut);margin-top:3px}
 .alerta-smn{border-left:5px solid var(--n2);background:var(--bg);padding:8px 10px;border-radius:6px;margin-top:8px;font-size:13px}
 .alerta-smn.sin-alerta{border-left-color:var(--n0)}
-.leyenda-lluvia{font-size:12px;color:var(--mut);margin-top:6px}
+.lista{display:grid;gap:8px}
+.b{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:8px;padding:9px 11px;cursor:pointer}
+.b h3{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:6px}.b p{margin:3px 0 0;font-size:13px;color:var(--mut)}
+.niv{font-weight:800;color:var(--c)}
+.badge{font-size:11px;background:var(--n3);color:#fff;border-radius:999px;padding:2px 8px;white-space:nowrap;align-self:center}
+.destacado{background:var(--hl);color:var(--hl-fg);padding:2px 7px;border-radius:6px;font-weight:700;display:inline-block}
+.fila{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fila input[type=range]{flex:1}.leyenda-lluvia,.ir-nota{font-size:12px;color:var(--mut)}
 .nube-pin{background:none;border:none;display:flex;flex-direction:column;align-items:center;pointer-events:auto}
 .nube-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 .nube-mm{margin-top:-2px;background:#0f172a;color:#fff;font-size:10px;font-weight:800;line-height:1;padding:2px 5px;border-radius:999px;border:1px solid rgba(255,255,255,.35);white-space:nowrap}
-.ir-ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px;font-size:14px}
-.ir-ctl input[type=range]{width:140px}.ir-nota{flex-basis:100%;font-size:12px;color:var(--mut)}
 .ir-capa{filter:invert(1) contrast(1.35);mix-blend-mode:multiply}
 </style>
 </head>
 <body>
-<header>
-<h1>alerta<span>crecidas</span>CBA</h1>
-<p class="aviso"><span id="hora"></span></p>
-</header>
-<section class="yo">
-<label for="sel"><b>¿En qué río estás?</b></label><br>
-<select id="sel"></select> <button type="button" id="gps">📍 Usar mi ubicación</button>
-<div class="estado" id="estado" style="--c:var(--line)"><h2>Cargando…</h2></div>
-<div class="senales"><h3>Cómo darte cuenta de que el río va a crecer</h3><ul>
-<li><b>Llueve o hay tormenta en las sierras</b>, aunque donde estás haya sol. La creciente baja desde arriba.</li>
-<li>El agua <b>se pone marrón o turbia</b> de golpe y trae ramas, hojas o espuma.</li>
-<li>Se escucha un <b>ruido fuerte, como un rugido</b>, que viene de río arriba.</li>
-<li>El agua <b>sube rápido</b>: las piedras de la orilla se tapan en minutos.</li>
-</ul><p><b>Ante cualquiera de estas señales: salí del agua, subí lejos de la orilla y no cruces vados.</b> Emergencias: 911 · Defensa Civil Córdoba.</p></div>
-</section>
-<main>
-<div class="col-mapa">
-  <div class="ir-ctl"><label><input type="checkbox" id="ir-on"> 🛰️ Satélite infrarrojo (nubes)</label>
-    <input type="range" id="ir-op" min="10" max="100" value="45" aria-label="Intensidad de la capa de satélite"> <span id="ir-val">45%</span>
-    <span class="ir-nota">Cuanto más oscura la nube, más alta y fría (posible tormenta). <b id="ir-hora">Buscando la imagen más reciente…</b></span></div>
-  <div id="mapa"></div>
-  <div class="leyenda-lluvia">Nube <b>azul</b>: lloviendo ahora (≥ 0.9 mm). Nube <b>rosa</b>: por llover en las próximas 3 hs (≥ 0.9 mm). Menos de 0.9 mm no se muestra.</div>
-  <section class="smn-box" id="pronostico-smn" aria-live="polite">
-    <h3>Pronóstico y alertas SMN</h3>
-    <div id="smn-contenido">Cargando previsión del día, próximos 3 días y alertas del SMN…</div>
-  </section>
+<div id="app">
+  <header class="top">
+    <h1>alerta<span>crecidas</span>CBA</h1>
+    <div class="sub">Indicador de riesgo, no oficial<br><span id="hora"></span></div>
+  </header>
+  <div class="mapwrap">
+    <div id="banner" hidden></div>
+    <div id="mapa"></div>
+  </div>
+  <div class="cred">Desarrollado por <b>CodeMarket</b> · WhatsApp <a href="https://wa.me/5492615117220" target="_blank" rel="noopener">2615117220</a> · Instagram <a href="https://instagram.com/codemarket.mdz" target="_blank" rel="noopener">@codemarket.mdz</a></div>
+  <nav class="tabs">
+    <button class="tab" data-p="bal" type="button"><span>🏖️</span>Balneario</button>
+    <button class="tab" data-p="ubi" type="button"><span>📍</span>Mi ubicación</button>
+    <button class="tab" data-p="todos" type="button"><span>📋</span>Todos</button>
+    <button class="tab" data-p="capas" type="button"><span>🛰️</span>Capas</button>
+  </nav>
 </div>
-<div class="lista" id="lista">Cargando lluvia por cuenca…</div>
-</main>
-<footer>
-<p style="margin:0">Lluvia: Open-Meteo (horaria, últimas horas + pronóstico 3 h) en puntos de cabecera y grilla serrana. Capa de amenazas: WMS. Coordenadas y tiempos de viaje aproximados, a calibrar con crecidas pasadas.</p>
-<div class="creditos">
-  <b>AlertaCrecidasCBA</b> · Desarrollado por <b>CodeMarket</b> ·
-  WhatsApp: <a href="https://wa.me/5492615117220" target="_blank" rel="noopener">2615117220</a> ·
-  Instagram: <a href="https://instagram.com/codemarket.mdz" target="_blank" rel="noopener">@codemarket.mdz</a>
+<select id="sel" hidden></select>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-h"><span id="sheet-t"></span><button id="cerrar" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="sheet-b">
+    <section data-p="bal">
+      <p class="nota-ubi" id="ubi-nota" hidden></p>
+      <div id="chips"></div>
+      <div class="estado" id="estado" style="--c:var(--line)"><h2>Cargando…</h2></div>
+      <label class="fila"><input type="checkbox" id="avisar"> <span>🔔 Avisarme de <b id="avisar-nom"></b> aunque la app esté cerrada</span></label>
+      <section class="smn-box" id="pronostico-smn" aria-live="polite"><h3>Pronóstico y alertas SMN</h3><div id="smn-contenido">Cargando…</div></section>
+      <div class="senales"><h3>Cómo darte cuenta de que el río va a crecer</h3><ul>
+        <li><b>Llueve o hay tormenta en las sierras</b>, aunque acá haya sol.</li>
+        <li>El agua <b>se pone marrón o turbia</b> y trae ramas o espuma.</li>
+        <li>Se escucha un <b>ruido fuerte, como un rugido</b>, río arriba.</li>
+        <li>El agua <b>sube rápido</b>: las piedras de la orilla se tapan en minutos.</li></ul>
+        <p style="margin:8px 0 0"><b>Ante cualquier señal: salí del agua, alejate de la orilla y no cruces vados.</b> Emergencias: 911 · Defensa Civil Córdoba.</p></div>
+    </section>
+    <section data-p="todos" hidden><div class="lista" id="lista">Cargando lluvia por cuenca…</div></section>
+    <section data-p="capas" hidden>
+      <div class="fila"><label><input type="checkbox" id="ir-on"> 🛰️ Satélite infrarrojo</label></div>
+      <div class="fila">Intensidad <input type="range" id="ir-op" min="10" max="100" value="45" aria-label="Intensidad del satélite"> <span id="ir-val">45%</span></div>
+      <p class="ir-nota">Nube más oscura = más alta y fría (posible tormenta). <b id="ir-hora">Buscando la imagen más reciente…</b></p>
+      <div class="fila"><label><input type="checkbox" id="c-lluvia" checked> ☁️ Lluvia activa / próxima</label></div>
+      <div class="fila"><label><input type="checkbox" id="c-bal" checked> 🏖️ Balnearios</label></div>
+      <div class="fila"><label><input type="checkbox" id="c-cuencas" checked> 🗺️ Amenaza oficial por cuenca (INA)</label></div>
+      <div class="fila"><label><input type="checkbox" id="c-est" checked> 📡 Estaciones oficiales</label></div>
+      <div class="fila"><label><input type="checkbox" id="c-rios"> 〰️ Ríos</label></div>
+      <p class="leyenda-lluvia">Nube <b>azul</b>: lloviendo ahora (≥ 0.9 mm). Nube <b>rosa</b>: por llover en las próximas 3 hs.</p>
+      <div class="senales"><h3>🔔 Avisos en segundo plano</h3>
+        <p id="avisar-lista" style="margin:0 0 6px"></p><p id="avisar-nota" style="margin:0 0 8px;color:var(--mut)"></p>
+        <button type="button" class="chip" id="probar" style="--c:var(--n2)">Enviar notificación de prueba</button>
+        <p class="ir-nota" style="margin-top:8px">Android revisa cada ~15 minutos como mínimo. Para que no la frene el ahorro de batería: Ajustes → Apps → alertacrecidasCBA → Batería → Sin restricciones.</p></div>
+      <div class="acerca"><b>Acerca de</b><br>Lluvia: Open-Meteo en puntos de cabecera y grilla serrana. Amenazas y estaciones: INA-SGA. Avisos: SMN. Coordenadas y tiempos de viaje aproximados. Indicador de riesgo, no oficial: ante peligro seguí a Defensa Civil Córdoba, CIRSA/INA y SMN.</div>
+    </section>
+  </div>
 </div>
-<p class="cierre">Indicador de riesgo, no oficial. Ante peligro seguí a Defensa Civil Córdoba, CIRSA/INA y SMN.</p>
-</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const WMS_INA = "https://sgainacirsa.ddns.net/geoserver/wspCirsa/wms";
@@ -161,7 +180,8 @@ function renderTextoArriba(container, f){
 }
 function cargado(f){return f.prev72>=SUELO_MOJADO?"Llovió mucho estos días: el río crece más rápido con poca lluvia.":""}
 
-const mapa = L.map("mapa").setView([-31.5,-64.6],8);
+const mapa = L.map("mapa",{zoomControl:false}).setView([-31.5,-64.6],8);
+L.control.zoom({position:"bottomright"}).addTo(mapa);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:14,zIndex:1,attribution:"© OpenStreetMap"}).addTo(mapa);
 const ina=(capa,op)=>L.tileLayer.wms(WMS_INA,{layers:capa,format:"image/png",transparent:true,version:"1.1.1",opacity:op,zIndex:3,attribution:"INA-SGA",viewparams:"p_force_refresh:"+Date.now()});
 // Satélite GOES-East banda 13 (infrarrojo limpio), NASA GIBS. "default/default" = imagen más reciente disponible.
@@ -191,13 +211,9 @@ const cCuencas=ina("wspCirsa:sgaViewAlertasCuencas",.5).addTo(mapa);
 const cEst=ina("wspCirsa:sgaViewEstaciones",1).addTo(mapa);
 const capaBalnearios=L.layerGroup().addTo(mapa);
 const capaLluvia=L.layerGroup().addTo(mapa);
-L.control.layers(null,{
-  "Lluvia activa / próxima":capaLluvia,
-  "Balnearios / ríos":capaBalnearios,
-  "Amenaza oficial por cuenca":cCuencas,
-  "Estaciones oficiales":cEst,
-  "Ríos":ina("wspCirsa:sgaViewSADrenaje",.8)
-}).addTo(mapa);
+const cRios=ina("wspCirsa:sgaViewSADrenaje",.8);
+const CAPAS={"c-lluvia":capaLluvia,"c-bal":capaBalnearios,"c-cuencas":cCuencas,"c-est":cEst,"c-rios":cRios};
+Object.entries(CAPAS).forEach(([id,l])=>{const el=document.getElementById(id);el.checked=mapa.hasLayer(l);el.onchange=()=>el.checked?l.addTo(mapa):mapa.removeLayer(l);});
 
 function col(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 function sum(a,i,j){let s=0;for(let k=Math.max(0,i);k<Math.min(a.length,j);k++)s+=a[k]||0;return s}
@@ -305,8 +321,8 @@ async function cargar(){
       renderTextoArriba(p2,f);
       if(f.lv>0) p2.appendChild(document.createTextNode(" " + textoLlegada(tv)));
       const p3=document.createElement("p"); p3.textContent=cargado(f);
-      div.append(h3,p1,p2,p3);
-      lista.appendChild(div);
+      const bd=document.createElement("span"); bd.className="badge"; bd.dataset.nom=nom; bd.hidden=true; bd.textContent="🚨 Aviso SMN"; h3.appendChild(bd);
+      div.append(h3,p1,p2,p3); div.onclick=()=>{elegir(nom);abrirSheet("bal");}; lista.appendChild(div);
 
       L.circleMarker([la,lo],{radius:9,color:"#111",weight:1,fillColor:col(cv),fillOpacity:.95})
         .addTo(capaBalnearios)
@@ -324,6 +340,7 @@ async function cargar(){
     });
 
     document.getElementById("hora").textContent="Actualizado "+new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})+".";
+    B.forEach(b=>avisoSMN(b));
   }catch(e){lista.textContent="No se pudieron cargar los datos de lluvia. Reintentá en unos minutos.";}
 }
 
@@ -339,6 +356,8 @@ function seleccionarPorCoordenadas(lat, lon){
     try{localStorage.setItem("acc_bal",m[0]);}catch(e){}
   }
   mapa.setView([m[2],m[3]],10);
+  const km=Math.round(Math.sqrt(((m[2]-lat)*111)**2+((m[3]-lon)*111*Math.cos(lat*Math.PI/180))**2));
+  const nota=document.getElementById("ubi-nota"); nota.textContent=`📍 Balneario más cercano a tu ubicación: ${m[0]} (a ~${km} km)`; nota.hidden=false;
   mostrar();
 }
 
@@ -382,6 +401,7 @@ function respaldoCuenca(f){
 
 function mostrar(){
   const f=FILAS.find(x=>x.b[0]===document.getElementById("sel").value); if(!f)return;
+  pintarChips(); actualizarBanner(); pintarAvisar();
   const [nom,rio,la,lo,,,,locSmn,tv]=f.b;
   const e=document.getElementById("estado");
   e.style.setProperty("--c",`var(${NIV[f.lv][1]})`); e.innerHTML="";
@@ -459,7 +479,8 @@ async function smnNativo(loc){
   const norm=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
   const deptoDe={"capilla del monte":"punilla","cosquin":"punilla","tanti":"punilla","icho cruz":"punilla","san antonio de arredondo":"punilla","villa carlos paz":"punilla","rio ceballos":"colon","unquillo":"colon","mina clavero":"san alberto","nono":"san alberto","los reartes":"calamuchita","santa rosa de calamuchita":"calamuchita"};
   const depto=deptoDe[norm(loc)]||null;
-  const txt=await (await fetch("https://ssl.smn.gob.ar/CAP/AR.php")).text();
+  if(!window._cap||Date.now()-window._cap.t>3e5) window._cap={t:Date.now(),txt:await (await fetch("https://ssl.smn.gob.ar/CAP/AR.php")).text()};
+  const txt=window._cap.txt;
   const doc=new DOMParser().parseFromString(txt,"text/xml"), alertas=[];
   doc.querySelectorAll("item").forEach(it=>{
     const link=it.querySelector("link")?.textContent||"", desc=it.querySelector("description")?.textContent||"";
@@ -484,6 +505,7 @@ async function cargarSMN(b){
     const r=NATIVE?await smnNativo(locSmn||nom):await fetch(`${PROXY}?target=smn&lat=${encodeURIComponent(la)}&lon=${encodeURIComponent(lo)}&loc=${encodeURIComponent(locSmn||nom)}`);
     if(!r.ok) throw new Error("SMN HTTP "+r.status);
     const data=await r.json();
+    SMN_ALERTAS[nom]=(data.alertas||[]).length; actualizarBanner(); pintarBadges();
     renderSMN(box, data, locSmn || nom);
   }catch(_){
     try{
@@ -551,13 +573,6 @@ function renderSMN(box, data, zona){
   box.appendChild(divA);
 }
 
-document.getElementById("gps").onclick=()=>{
-  if(!navigator.geolocation){alert("Tu navegador no soporta ubicación.");return;}
-  navigator.geolocation.getCurrentPosition(
-    p=>seleccionarPorCoordenadas(p.coords.latitude, p.coords.longitude),
-    ()=>alert("No se pudo obtener tu ubicación.")
-  );
-};
 
 if(navigator.permissions && navigator.permissions.query){
   navigator.permissions.query({name:"geolocation"}).then(st=>{
@@ -571,7 +586,82 @@ if(navigator.permissions && navigator.permissions.query){
 }
 
 cargar();
-setInterval(()=>location.reload(),10*60*1000);
+
+const SMN_ALERTAS={};
+function selActual(){return FILAS.find(x=>x.b[0]===document.getElementById("sel").value);}
+function elegir(nom){const sel=document.getElementById("sel");sel.value=nom;try{localStorage.setItem("acc_bal",nom);}catch(e){}
+  const b=B.find(x=>x[0]===nom); if(b) mapa.setView([b[2],b[3]],11); mostrar();}
+function pintarChips(){const c=document.getElementById("chips"),act=document.getElementById("sel").value;c.innerHTML="";
+  [...FILAS].sort((a,b)=>a.b[0].localeCompare(b.b[0])).forEach(f=>{const x=document.createElement("button");x.type="button";x.className="chip"+(f.b[0]===act?" act":"");
+    x.style.setProperty("--c",`var(${NIV[f.lv][1]})`);x.textContent=f.b[0];x.onclick=()=>elegir(f.b[0]);c.appendChild(x);});}
+function actualizarBanner(){const f=selActual(),b=document.getElementById("banner");if(!f)return;
+  const n=SMN_ALERTAS[f.b[0]]||0;
+  b.style.setProperty("--c",`var(${NIV[f.lv][1]})`);b.style.color=(f.lv===1||f.lv===2)?"#111":"#fff";
+  b.textContent=`${f.b[0]}: ${NIV[f.lv][0]}`+(n?` · 🚨 ${n} aviso${n>1?"s":""} del SMN`:"");b.hidden=false;}
+function pintarBadges(){document.querySelectorAll(".badge").forEach(el=>{el.hidden=!(SMN_ALERTAS[el.dataset.nom]>0);});}
+async function avisoSMN(b){try{const loc=b[7]||b[0];
+  const r=NATIVE?await smnNativo(loc):await fetch(`${PROXY}?target=smn&loc=${encodeURIComponent(loc)}`);
+  if(!r.ok)return;const d=await r.json();SMN_ALERTAS[b[0]]=(d.alertas||[]).length;pintarBadges();actualizarBanner();}catch(e){}}
+const TIT={bal:"Balneario",todos:"Todos los balnearios",capas:"Capas del mapa"};
+function abrirSheet(p){document.querySelectorAll("#sheet section[data-p]").forEach(s=>s.hidden=s.dataset.p!==p);
+  document.getElementById("sheet").hidden=false;document.getElementById("sheet-t").textContent=TIT[p]||"";
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("act",t.dataset.p===(p==="bal"&&window._viaUbi?"ubi":p)));
+  document.querySelector(".sheet-b").scrollTop=0;}
+function cerrarSheet(){document.getElementById("sheet").hidden=true;document.querySelectorAll(".tab").forEach(t=>t.classList.remove("act"));}
+let miPunto=null;
+function pedirUbicacion(){
+  if(!navigator.geolocation){alert("Tu dispositivo no permite obtener la ubicación.");return;}
+  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;
+    if(miPunto)mapa.removeLayer(miPunto);
+    miPunto=L.circleMarker([la,lo],{radius:8,color:"#fff",weight:3,fillColor:"#2563eb",fillOpacity:1}).addTo(mapa);
+    seleccionarPorCoordenadas(la,lo);window._viaUbi=true;abrirSheet("bal");window._viaUbi=false;},
+    ()=>alert("No se pudo obtener tu ubicación. Revisá que el permiso de ubicación esté activado."),{timeout:15000});}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  const p=t.dataset.p, abierto=!document.getElementById("sheet").hidden&&t.classList.contains("act");
+  if(abierto){cerrarSheet();return;}
+  if(p==="ubi")pedirUbicacion(); else abrirSheet(p);});
+document.getElementById("cerrar").onclick=cerrarSheet;
+document.getElementById("banner").onclick=()=>abrirSheet("bal");
+window.addEventListener("resize",()=>mapa.invalidateSize());
+setTimeout(()=>mapa.invalidateSize(),300);
+
+// ===== Avisos en segundo plano (plugin Background Runner; corre aunque la app esté cerrada) =====
+const RUNNER="ar.alertacrecidascba.check";
+const BR=(NATIVE&&window.Capacitor.registerPlugin)?window.Capacitor.registerPlugin("BackgroundRunner"):null;
+function favs(){try{return JSON.parse(localStorage.getItem("acc_avisar")||"[]");}catch(e){return [];}}
+function guardarFavs(a){try{localStorage.setItem("acc_avisar",JSON.stringify(a));}catch(e){}}
+async function syncPrefs(){
+  if(!BR)return;
+  const bal=B.filter(b=>favs().includes(b[0])).map(b=>({nom:b[0],rio:b[1],cabLat:b[4],cabLon:b[5],tv:b[6]}));
+  try{await BR.dispatchEvent({label:RUNNER,event:"guardarPrefs",details:{bal,umbral:UMBRAL,suelo:SUELO_MOJADO}});}catch(e){}
+}
+async function permisoAvisos(){
+  if(!BR)return false;
+  try{const r=await BR.requestPermissions({apis:["notifications"]});return !(r&&r.notifications==="denied");}catch(e){return false;}
+}
+function pintarAvisar(){
+  const sel=document.getElementById("sel").value, cb=document.getElementById("avisar");
+  document.getElementById("avisar-nom").textContent=sel;
+  if(!BR){cb.disabled=true;cb.checked=false;
+    document.getElementById("avisar-nota").textContent="Los avisos con la app cerrada funcionan en la app de Android.";return;}
+  cb.checked=favs().includes(sel);
+  document.getElementById("avisar-lista").textContent=favs().length?"Te avisamos de: "+favs().join(", ")+".":"Todavía no elegiste ningún balneario para recibir avisos.";
+}
+document.getElementById("avisar").onchange=async function(){
+  const nom=document.getElementById("sel").value; let a=favs();
+  if(this.checked){
+    if(!(await permisoAvisos())){alert("Para recibir avisos tenés que permitir las notificaciones.");this.checked=false;return;}
+    if(!a.includes(nom))a.push(nom);
+  } else a=a.filter(x=>x!==nom);
+  guardarFavs(a); await syncPrefs(); pintarAvisar();
+};
+document.getElementById("probar").onclick=async()=>{
+  if(!BR){alert("La prueba funciona en la app de Android.");return;}
+  if(!(await permisoAvisos())){alert("Permití las notificaciones para la app.");return;}
+  try{await BR.dispatchEvent({label:RUNNER,event:"probar",details:{}});}catch(e){}
+};
+pintarAvisar(); syncPrefs();
+setInterval(()=>{cargar();if(irOn.checked)irOn.onchange();},10*60*1000);
 </script>
 </body>
 </html>
