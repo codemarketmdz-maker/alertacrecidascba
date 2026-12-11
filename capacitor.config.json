@@ -1,0 +1,6 @@
+{
+  "appId": "ar.alertacrecidascba.app",
+  "appName": "alertacrecidasCBA",
+  "webDir": "www",
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
