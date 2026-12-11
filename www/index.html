@@ -14,14 +14,12 @@
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-serif;overflow-wrap:anywhere}
 #app{height:100vh;height:100dvh;display:flex;flex-direction:column}
-.top{padding:8px 14px 6px;padding-top:calc(8px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.top h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}.top h1 span{color:var(--n2)}
-.sub{font-size:11px;color:var(--mut);text-align:right}
+.top{padding:7px 12px 8px;padding-top:calc(7px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:72px}.top-brand{min-width:0;display:flex;flex-direction:column;gap:3px}
+.top h1{margin:0;font-size:clamp(17px,5vw,22px);line-height:1.05;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.top h1 span{color:var(--n2)}
+.sub{font-size:10px;color:var(--mut);text-align:right;flex:0 0 auto}.cred{font-size:9px;line-height:1.25;color:var(--mut);text-align:left;padding:0;border:0}.cred a{color:var(--fg);font-weight:700}@media(max-width:380px){.top{gap:5px}.top h1{font-size:17px}.sub{font-size:9px}.cred{font-size:8px}}
 .mapwrap{position:relative;flex:1;min-height:0}
 #mapa{position:absolute;inset:0}
 #banner{position:absolute;z-index:900;top:8px;left:8px;right:8px;padding:8px 12px;border-radius:10px;font-weight:700;font-size:14px;line-height:1.25;background:var(--c);color:#fff;box-shadow:0 2px 8px #0004;cursor:pointer}
-.cred{font-size:11px;color:var(--mut);text-align:center;padding:6px 10px;border-top:1px solid var(--line)}
-.cred a{color:var(--fg);font-weight:700}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px);position:relative;z-index:1100}
 .tab{background:none;border:0;color:var(--mut);padding:7px 2px 6px;font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .tab span{font-size:22px;line-height:1}.tab.act{color:var(--fg);font-weight:800}
@@ -64,14 +62,15 @@ body{background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-ser
 <body>
 <div id="app">
   <header class="top">
-    <h1>alerta<span>crecidas</span>CBA</h1>
+    <div class="top-brand">
+      <h1>alerta<span>crecidas</span>CBA</h1>
+        </div>
     <div class="sub">Indicador de riesgo, no oficial<br><span id="hora"></span></div>
   </header>
   <div class="mapwrap">
     <div id="banner" hidden></div>
     <div id="mapa"></div>
   </div>
-  <div class="cred">Desarrollado por <b>CodeMarket</b> · WhatsApp <a href="https://wa.me/5492615117220" target="_blank" rel="noopener">2615117220</a> · Instagram <a href="https://instagram.com/codemarket.mdz" target="_blank" rel="noopener">@codemarket.mdz</a></div>
   <nav class="tabs">
     <button class="tab" data-p="bal" type="button"><span>🏖️</span>Balneario</button>
     <button class="tab" data-p="ubi" type="button"><span>📍</span>Mi ubicación</button>
@@ -120,7 +119,10 @@ body{background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-ser
 const WMS_INA = "https://sgainacirsa.ddns.net/geoserver/wspCirsa/wms";
 const PROXY = "proxy.php";
 // En la app Android las consultas van directo (HTTP nativo, sin CORS); en la web usan proxy.php.
-const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+// En HTML estático Capacitor expone los plugins nativos a través del bridge global.
+const CAP=window.Capacitor||null;
+const NATIVE=!!(CAP && (CAP.isNativePlatform?.() || CAP.Plugins));
+
 const UMBRAL = [3, 15, 30];
 const SUELO_MOJADO = 30;
 const MIN_NUBE_MM = 0.9;
@@ -180,7 +182,7 @@ function renderTextoArriba(container, f){
 }
 function cargado(f){return f.prev72>=SUELO_MOJADO?"Llovió mucho estos días: el río crece más rápido con poca lluvia.":""}
 
-const mapa = L.map("mapa",{zoomControl:false}).setView([-31.5,-64.6],8);
+const mapa = L.map("mapa",{zoomControl:false,attributionControl:false}).setView([-31.5,-64.6],8);
 L.control.zoom({position:"bottomright"}).addTo(mapa);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:14,zIndex:1,attribution:"© OpenStreetMap"}).addTo(mapa);
 const ina=(capa,op)=>L.tileLayer.wms(WMS_INA,{layers:capa,format:"image/png",transparent:true,version:"1.1.1",opacity:op,zIndex:3,attribution:"INA-SGA",viewparams:"p_force_refresh:"+Date.now()});
@@ -475,34 +477,63 @@ async function datoINA(f, el){
 }
 
 // Equivalente en JS de la parte "smn" de proxy.php: avisos oficiales del SMN (feed CAP, CC BY 4.0).
-async function smnNativo(loc){
+async function smnNativo(loc, la, lo){
   const norm=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
   const deptoDe={"capilla del monte":"punilla","cosquin":"punilla","tanti":"punilla","icho cruz":"punilla","san antonio de arredondo":"punilla","villa carlos paz":"punilla","rio ceballos":"colon","unquillo":"colon","mina clavero":"san alberto","nono":"san alberto","los reartes":"calamuchita","santa rosa de calamuchita":"calamuchita"};
   const depto=deptoDe[norm(loc)]||null;
-  if(!window._cap||Date.now()-window._cap.t>3e5) window._cap={t:Date.now(),txt:await (await fetch("https://ssl.smn.gob.ar/CAP/AR.php")).text()};
-  const txt=window._cap.txt;
-  const doc=new DOMParser().parseFromString(txt,"text/xml"), alertas=[];
-  doc.querySelectorAll("item").forEach(it=>{
-    const link=it.querySelector("link")?.textContent||"", desc=it.querySelector("description")?.textContent||"";
-    if(!link.includes("avisocortoplazo")) return;
-    const m=desc.match(/CORDOBA:\s*([^.]*)\./i); if(!m) return;
-    const deptos=m[1].split(" - ").map(x=>x.trim());
-    if(depto&&!deptos.map(norm).includes(depto)) return;
-    let hora="";const t=link.match(/(\d{4})_(\d{2})_(\d{2})_(\d{2})(\d{2})_cap/);
-    if(t){const d=new Date(Date.UTC(+t[1],+t[2]-1,+t[3],+t[4],+t[5]));
-      if(Date.now()-d.getTime()>12*36e5) return;
-      hora=d.toLocaleString("es-AR",{timeZone:"America/Argentina/Cordoba",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});}
-    alertas.push({titulo:(it.querySelector("title")?.textContent||"Aviso")+(hora?` (emitido ${hora})`:""),detalle:"Afecta en Córdoba: "+deptos.join(", ")+"."});
-  });
-  const data={fuente:"Servicio Meteorológico Nacional (feed oficial de avisos CAP)",dias:[],alertas};
-  return {ok:true,json:async()=>data};
+  let alertas=[];
+  try{
+    if(!window._cap||Date.now()-window._cap.t>3e5){
+      const capResp=await fetch("https://ssl.smn.gob.ar/CAP/AR.php");
+      if(!capResp.ok) throw new Error("Feed SMN HTTP "+capResp.status);
+      window._cap={t:Date.now(),txt:await capResp.text()};
+    }
+    const doc=new DOMParser().parseFromString(window._cap.txt,"text/xml");
+    doc.querySelectorAll("item").forEach(it=>{
+      const link=it.querySelector("link")?.textContent||"", desc=it.querySelector("description")?.textContent||"";
+      if(!link.includes("avisocortoplazo")) return;
+      const m=desc.match(/CORDOBA:\s*([^.]*)\./i); if(!m) return;
+      const deptos=m[1].split(" - ").map(x=>x.trim());
+      if(depto&&!deptos.map(norm).includes(depto)) return;
+      let hora="";const t=link.match(/(\d{4})_(\d{2})_(\d{2})_(\d{2})(\d{2})_cap/);
+      if(t){const d=new Date(Date.UTC(+t[1],+t[2]-1,+t[3],+t[4],+t[5]));
+        if(Date.now()-d.getTime()>12*36e5) return;
+        hora=d.toLocaleString("es-AR",{timeZone:"America/Argentina/Cordoba",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});}
+      alertas.push({titulo:(it.querySelector("title")?.textContent||"Aviso")+(hora?` (emitido ${hora})`:""),detalle:"Afecta en Córdoba: "+deptos.join(", ")+"."});
+    });
+  }catch(e){ console.warn("Avisos SMN:",e); }
+
+  // El feed CAP solo trae alertas: el pronóstico diario se consulta a Open-Meteo.
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(la)}&longitude=${encodeURIComponent(lo)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&forecast_days=4&timezone=America%2FArgentina%2FCordoba`;
+  const fr=await fetch(url);
+  if(!fr.ok) throw new Error("Pronóstico HTTP "+fr.status);
+  const forecast=await fr.json();
+  const daily=forecast.daily;
+  if(!daily?.time?.length) throw new Error("El servicio no devolvió días de pronóstico");
+  const descripcion=c=>{
+    if([0].includes(c)) return "Despejado";
+    if([1,2,3].includes(c)) return "Parcialmente nublado";
+    if([45,48].includes(c)) return "Neblina";
+    if([51,53,55,56,57].includes(c)) return "Llovizna";
+    if([61,63,65,66,67,80,81,82].includes(c)) return "Lluvia";
+    if([71,73,75,77,85,86].includes(c)) return "Nieve";
+    if([95,96,99].includes(c)) return "Tormenta";
+    return "Condiciones variables";
+  };
+  const dias=daily.time.slice(0,4).map((fecha,i)=>({
+    etiqueta:i===0?"Hoy":fd(fecha+"T12:00:00"),
+    min:Math.round(daily.temperature_2m_min[i]),
+    max:Math.round(daily.temperature_2m_max[i]),
+    desc:`${descripcion(daily.weather_code[i])} · Lluvia estimada: ${Number(daily.precipitation_sum[i]||0).toFixed(1)} mm`
+  }));
+  return {ok:true,json:async()=>({fuente:"Pronóstico Open-Meteo · Alertas oficiales SMN",dias,alertas})};
 }
 async function cargarSMN(b){
   const [nom,,la,lo,,,,locSmn]=b;
   const box=document.getElementById("smn-contenido");
   box.textContent=`Consultando pronóstico y alertas del SMN para ${locSmn || nom}…`;
   try{
-    const r=NATIVE?await smnNativo(locSmn||nom):await fetch(`${PROXY}?target=smn&lat=${encodeURIComponent(la)}&lon=${encodeURIComponent(lo)}&loc=${encodeURIComponent(locSmn||nom)}`);
+    const r=NATIVE?await smnNativo(locSmn||nom,la,lo):await fetch(`${PROXY}?target=smn&lat=${encodeURIComponent(la)}&lon=${encodeURIComponent(lo)}&loc=${encodeURIComponent(locSmn||nom)}`);
     if(!r.ok) throw new Error("SMN HTTP "+r.status);
     const data=await r.json();
     SMN_ALERTAS[nom]=(data.alertas||[]).length; actualizarBanner(); pintarBadges();
@@ -627,23 +658,33 @@ setTimeout(()=>mapa.invalidateSize(),300);
 
 // ===== Avisos en segundo plano (plugin Background Runner; corre aunque la app esté cerrada) =====
 const RUNNER="ar.alertacrecidascba.check";
-const BR=(NATIVE&&window.Capacitor.registerPlugin)?window.Capacitor.registerPlugin("BackgroundRunner"):null;
+// En la app nativa el bridge inyecta los plugins. No se usa registerPlugin,
+// porque esta página es HTML estático y no carga el runtime como módulo.
+const BR=(CAP?.Plugins?.BackgroundRunner)||null;
 function favs(){try{return JSON.parse(localStorage.getItem("acc_avisar")||"[]");}catch(e){return [];}}
 function guardarFavs(a){try{localStorage.setItem("acc_avisar",JSON.stringify(a));}catch(e){}}
-async function syncPrefs(){
-  if(!BR)return;
+function notaAvisos(msg){const el=document.getElementById("avisar-nota");if(el)el.textContent=msg;}
+function syncPrefs(){
+  if(!BR){notaAvisos("No se detectó el servicio de avisos nativos. Volvé a abrir la app Android.");return;}
   const bal=B.filter(b=>favs().includes(b[0])).map(b=>({nom:b[0],rio:b[1],cabLat:b[4],cabLon:b[5],tv:b[6]}));
-  try{await BR.dispatchEvent({label:RUNNER,event:"guardarPrefs",details:{bal,umbral:UMBRAL,suelo:SUELO_MOJADO}});}catch(e){}
+  try{
+    const pending=BR.dispatchEvent({label:RUNNER,event:"guardarPrefs",details:{bal,umbral:UMBRAL,suelo:SUELO_MOJADO}});
+    if(pending&&typeof pending.catch==="function") pending.catch(e=>notaAvisos("No se pudieron guardar las preferencias: "+(e.message||e)));
+  }catch(e){notaAvisos("Error al guardar preferencias: "+(e.message||e));}
 }
 async function permisoAvisos(){
   if(!BR)return false;
-  try{const r=await BR.requestPermissions({apis:["notifications"]});return !(r&&r.notifications==="denied");}catch(e){return false;}
+  try{
+    const r=await BR.requestPermissions({apis:["notifications"]});
+    return !!(r&&r.notifications==="granted");
+  }catch(e){notaAvisos("No se pudo solicitar permiso de notificaciones: "+(e.message||e));return false;}
 }
 function pintarAvisar(){
   const sel=document.getElementById("sel").value, cb=document.getElementById("avisar");
   document.getElementById("avisar-nom").textContent=sel;
   if(!BR){cb.disabled=true;cb.checked=false;
-    document.getElementById("avisar-nota").textContent="Los avisos con la app cerrada funcionan en la app de Android.";return;}
+    notaAvisos("No se detectó Background Runner. Revisá que la app esté compilada con el plugin nativo.");return;}
+  cb.disabled=false;
   cb.checked=favs().includes(sel);
   document.getElementById("avisar-lista").textContent=favs().length?"Te avisamos de: "+favs().join(", ")+".":"Todavía no elegiste ningún balneario para recibir avisos.";
 }
@@ -653,12 +694,19 @@ document.getElementById("avisar").onchange=async function(){
     if(!(await permisoAvisos())){alert("Para recibir avisos tenés que permitir las notificaciones.");this.checked=false;return;}
     if(!a.includes(nom))a.push(nom);
   } else a=a.filter(x=>x!==nom);
-  guardarFavs(a); await syncPrefs(); pintarAvisar();
+  guardarFavs(a);
+  syncPrefs();
+  pintarAvisar();
+  notaAvisos(this.checked?"Avisos activados para este balneario.":"Avisos desactivados para este balneario.");
 };
-document.getElementById("probar").onclick=async()=>{
-  if(!BR){alert("La prueba funciona en la app de Android.");return;}
-  if(!(await permisoAvisos())){alert("Permití las notificaciones para la app.");return;}
-  try{await BR.dispatchEvent({label:RUNNER,event:"probar",details:{}});}catch(e){}
+document.getElementById("probar").onclick=async function(){
+  if(!BR){notaAvisos("El servicio de notificaciones no está disponible en esta compilación.");return;}
+  if(!(await permisoAvisos())){notaAvisos("Permití las notificaciones para poder hacer la prueba.");return;}
+  try{
+    const result=BR.dispatchEvent({label:RUNNER,event:"probar",details:{}});
+    if(result&&typeof result.catch==="function") result.catch(e=>notaAvisos("Falló la solicitud de prueba: "+(e.message||e)));
+    notaAvisos("Solicitud de notificación de prueba enviada al servicio de Android.");
+  }catch(e){notaAvisos("No se pudo solicitar la notificación: "+(e.message||e));}
 };
 pintarAvisar(); syncPrefs();
 setInterval(()=>{cargar();if(irOn.checked)irOn.onchange();},10*60*1000);
