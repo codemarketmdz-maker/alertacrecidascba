@@ -6,7 +6,6 @@ on:
   push:
     branches:
       - main
-      - master
 
 permissions:
   contents: read
@@ -25,24 +24,22 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          
-
-      - name: Verificar Java
-        run: |
-          java -version
-          echo "JAVA_HOME=$JAVA_HOME"
 
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          
 
       - name: Instalar dependencias
         run: npm install
 
-      - name: Preparar aplicación web
-        run: npm run build
+      - name: Preparar archivo de segundo plano
+        run: |
+          mkdir -p runners
+          cp background.js runners/background.js
+
+      - name: Crear plataforma Android
+        run: npx cap add android
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
@@ -53,10 +50,8 @@ jobs:
           AAR=$(find node_modules -name "android-js-engine-release.aar" -print -quit)
           if [ -n "$AAR" ]; then
             cp "$AAR" android/app/libs/
-            echo "Motor JavaScript copiado: $AAR"
           else
-            echo "ERROR: No se encontró android-js-engine-release.aar"
-            find node_modules/@capacitor/background-runner -maxdepth 5 -type f
+            echo "No se encontró android-js-engine-release.aar"
             exit 1
           fi
 
@@ -71,7 +66,7 @@ jobs:
       - name: Publicar APK
         uses: actions/upload-artifact@v4
         with:
-          name: APK-Android-Debug
+          name: APK-Android
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
