@@ -2,5 +2,17 @@
   "appId": "ar.alertacrecidascba.app",
   "appName": "alertacrecidasCBA",
   "webDir": "www",
-  "plugins": { "CapacitorHttp": { "enabled": true } }
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "BackgroundRunner": {
+      "label": "ar.alertacrecidascba.check",
+      "src": "runners/background.js",
+      "event": "revisarCrecidas",
+      "repeat": true,
+      "interval": 15,
+      "autoStart": true
+    }
+  }
 }
