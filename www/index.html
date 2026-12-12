@@ -57,6 +57,22 @@ body{background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-ser
 .nube-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 .nube-mm{margin-top:-2px;background:#0f172a;color:#fff;font-size:10px;font-weight:800;line-height:1;padding:2px 5px;border-radius:999px;border:1px solid rgba(255,255,255,.35);white-space:nowrap}
 .ir-capa{filter:invert(1) contrast(1.35);mix-blend-mode:multiply}
+svg.i{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:0 0 auto}
+.top{align-items:center}.top-brand{min-width:0}.sub{text-align:left;font-size:11px}
+.ib{border:0;background:none;color:var(--fg);padding:2px 4px;border-radius:6px;vertical-align:middle;font-size:15px}
+a.creado{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--fg);font-size:11px;line-height:1.15;text-align:right;flex:0 0 auto}
+.wa{width:38px;height:38px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.tab svg{width:24px;height:24px}
+#upd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:700}
+#upd a{background:#fff;color:#1d4ed8;border-radius:999px;padding:5px 12px;text-decoration:none;white-space:nowrap}
+#banner{display:flex;flex-direction:column;gap:3px;font-weight:700}
+#banner .b-t{display:flex;align-items:center;gap:8px;font-size:15px}#banner .b-t svg{width:22px;height:22px}
+#banner .b-l{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.estado h2{display:flex;align-items:center;gap:8px}.estado h2 svg{width:26px;height:26px}
+.niv svg{margin-right:4px}.badge svg{margin-right:3px}
+.fila label{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--fg);background:var(--card);color:var(--fg);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;margin:4px 6px 4px 0}
+.btn[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -64,29 +80,31 @@ body{background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-ser
   <header class="top">
     <div class="top-brand">
       <h1>alerta<span>crecidas</span>CBA</h1>
-        </div>
-    <div class="sub">Indicador de riesgo, no oficial<br><span id="hora"></span></div>
+      <div class="sub">Aviso preventivo, no oficial · <span id="hora"></span> <button class="ib" id="refrescar" type="button" aria-label="Actualizar ahora"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button></div>
+    </div>
+    <a class="creado" href="https://wa.me/5492615117220?text=Hola%2C%20quiero%20info%20sobre%20alertacrecidasCBA" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a CodeMarket">
+      <span>Creado por<br><b>CodeMarket</b></span><span class="wa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10c.5 2 2.5 4 5 5l1.5-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2Z"/></svg></span></a>
   </header>
+  <div id="upd" hidden><span id="upd-txt">Hay una versión nueva</span><a id="upd-btn" href="#" target="_blank" rel="noopener">Actualizar</a></div>
   <div class="mapwrap">
     <div id="banner" hidden></div>
     <div id="mapa"></div>
   </div>
   <nav class="tabs">
-    <button class="tab" data-p="bal" type="button"><span>🏖️</span>Balneario</button>
-    <button class="tab" data-p="ubi" type="button"><span>📍</span>Mi ubicación</button>
-    <button class="tab" data-p="todos" type="button"><span>📋</span>Todos</button>
-    <button class="tab" data-p="capas" type="button"><span>🛰️</span>Capas</button>
+    <button class="tab" data-p="bal" type="button"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></span>Balneario</button>
+    <button class="tab" data-p="ubi" type="button"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>Mi ubicación</button>
+    <button class="tab" data-p="todos" type="button"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>Todos</button>
+    <button class="tab" data-p="capas" type="button"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>Capas</button>
   </nav>
 </div>
 <select id="sel" hidden></select>
 <div class="sheet" id="sheet" hidden>
-  <div class="sheet-h"><span id="sheet-t"></span><button id="cerrar" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="sheet-h"><span id="sheet-t"></span><button id="cerrar" type="button" aria-label="Cerrar">&times;</button></div>
   <div class="sheet-b">
     <section data-p="bal">
       <p class="nota-ubi" id="ubi-nota" hidden></p>
       <div id="chips"></div>
       <div class="estado" id="estado" style="--c:var(--line)"><h2>Cargando…</h2></div>
-      <label class="fila"><input type="checkbox" id="avisar"> <span>🔔 Avisarme de <b id="avisar-nom"></b> aunque la app esté cerrada</span></label>
       <section class="smn-box" id="pronostico-smn" aria-live="polite"><h3>Pronóstico y alertas SMN</h3><div id="smn-contenido">Cargando…</div></section>
       <div class="senales"><h3>Cómo darte cuenta de que el río va a crecer</h3><ul>
         <li><b>Llueve o hay tormenta en las sierras</b>, aunque acá haya sol.</li>
@@ -97,25 +115,36 @@ body{background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-ser
     </section>
     <section data-p="todos" hidden><div class="lista" id="lista">Cargando lluvia por cuenca…</div></section>
     <section data-p="capas" hidden>
-      <div class="fila"><label><input type="checkbox" id="ir-on"> 🛰️ Satélite infrarrojo</label></div>
+      <div class="fila"><label><input type="checkbox" id="ir-on"> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg> Satélite infrarrojo (nubes)</label></div>
       <div class="fila">Intensidad <input type="range" id="ir-op" min="10" max="100" value="45" aria-label="Intensidad del satélite"> <span id="ir-val">45%</span></div>
       <p class="ir-nota">Nube más oscura = más alta y fría (posible tormenta). <b id="ir-hora">Buscando la imagen más reciente…</b></p>
-      <div class="fila"><label><input type="checkbox" id="c-lluvia" checked> ☁️ Lluvia activa / próxima</label></div>
-      <div class="fila"><label><input type="checkbox" id="c-bal" checked> 🏖️ Balnearios</label></div>
-      <div class="fila"><label><input type="checkbox" id="c-cuencas" checked> 🗺️ Amenaza oficial por cuenca (INA)</label></div>
-      <div class="fila"><label><input type="checkbox" id="c-est" checked> 📡 Estaciones oficiales</label></div>
-      <div class="fila"><label><input type="checkbox" id="c-rios"> 〰️ Ríos</label></div>
+      <div class="fila"><label><input type="checkbox" id="c-lluvia" checked> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 14v6M8 14v6M12 16v6"/></svg> Lluvia ahora o por llegar</label></div>
+      <div class="fila"><label><input type="checkbox" id="c-bal" checked> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg> Balnearios</label></div>
+      <div class="fila"><label><input type="checkbox" id="c-cuencas" checked> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> Alerta oficial por cuenca (INA)</label></div>
+      <div class="fila"><label><input type="checkbox" id="c-est" checked> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4"/></svg> Estaciones oficiales</label></div>
+      <div class="fila"><label><input type="checkbox" id="c-rios"> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg> Ríos</label></div>
       <p class="leyenda-lluvia">Nube <b>azul</b>: lloviendo ahora (≥ 0.9 mm). Nube <b>rosa</b>: por llover en las próximas 3 hs.</p>
-      <div class="senales"><h3>🔔 Avisos en segundo plano</h3>
-        <p id="avisar-lista" style="margin:0 0 6px"></p><p id="avisar-nota" style="margin:0 0 8px;color:var(--mut)"></p>
-        <button type="button" class="chip" id="probar" style="--c:var(--n2)">Enviar notificación de prueba</button>
-        <p class="ir-nota" style="margin-top:8px">Android revisa cada ~15 minutos como mínimo. Para que no la frene el ahorro de batería: Ajustes → Apps → alertacrecidasCBA → Batería → Sin restricciones.</p></div>
+      <div class="senales"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Monitoreo permanente</h3>
+        <div class="fila"><label><input type="checkbox" id="mon-on"> Vigilar los ríos aunque la app esté cerrada</label></div>
+        <p id="mon-estado" style="margin:6px 0">Cargando…</p>
+        <p class="ir-nota" style="margin:0 0 6px">Verás una notificación fija: verde si todo está en calma, o con el aviso si algún río o playa tiene alerta. Si el riesgo sube, suena y vibra.</p>
+        <button type="button" class="btn" id="mon-bat" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Permitir que funcione con el celular en reposo</button>
+        <span id="mon-bat-ok" class="ir-nota" hidden>Sin límite de batería: correcto.</span>
+        <button type="button" class="btn" id="mon-test"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Enviar notificación de prueba</button>
+        <button type="button" class="btn" id="mon-ajustes">Ajustes de notificaciones</button>
+        <p id="mon-nota" class="ir-nota" style="margin-top:6px"></p></div>
+      <div class="senales"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Actualizaciones de la app</h3>
+        <p style="margin:0 0 6px">Versión instalada: <b id="ver"></b></p>
+        <button type="button" class="btn" id="upd-buscar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Buscar actualizaciones</button>
+        <p id="upd-res" class="ir-nota" style="margin-top:4px"></p></div>
       <div class="acerca"><b>Acerca de</b><br>Lluvia: Open-Meteo en puntos de cabecera y grilla serrana. Amenazas y estaciones: INA-SGA. Avisos: SMN. Coordenadas y tiempos de viaje aproximados. Indicador de riesgo, no oficial: ante peligro seguí a Defensa Civil Córdoba, CIRSA/INA y SMN.</div>
     </section>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
+const ICONS={"waves": "<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4M12 17h.01\"/>", "octagon": "<path d=\"M12 16h.01M12 8v4M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z\"/>", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "refresh": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>"};
+function ic(n){return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;}
 const WMS_INA = "https://sgainacirsa.ddns.net/geoserver/wspCirsa/wms";
 const PROXY = "proxy.php";
 // En la app Android las consultas van directo (HTTP nativo, sin CORS); en la web usan proxy.php.
@@ -149,7 +178,8 @@ const PUNTOS_SIERRAS = [
  ["Traslasierra Sur / Villa Dolores",-31.95,-65.19],
  ["Calamuchita Sur / Embalse",-32.18,-64.42]
 ];
-const NIV = [["✅ Sin peligro ahora","--n0"],["⚠️ Atento","--n1"],["🟠 Salí del agua","--n2"],["🔴 Peligro: salí ya y subí alto","--n3"]];
+const NIV = [["Sin peligro ahora","--n0"],["Atento","--n1"],["Salí del agua","--n2"],["Peligro: salí ya y subí alto","--n3"]];
+const LVICON=["check","alert","alert","octagon"];
 const MSJ = ["Podés estar en el río. Igual mirá cada tanto hacia las sierras.",
  "Llueve en las sierras, río arriba. Quedate cerca de la salida y mirá si el agua se pone marrón o sube.",
  "El río puede crecer. Salí del agua y alejate de la orilla.",
@@ -317,13 +347,13 @@ async function cargar(){
       const div=document.createElement("div"); div.className="b"; div.style.setProperty("--c",`var(${cv})`);
       const h3=document.createElement("h3"); h3.textContent=nom;
       const p1=document.createElement("p");
-      const spNiv=document.createElement("span"); spNiv.className="niv"; spNiv.textContent=txt;
+      const spNiv=document.createElement("span"); spNiv.className="niv"; spNiv.innerHTML=ic(LVICON[f.lv]); spNiv.appendChild(document.createTextNode(txt));
       p1.appendChild(spNiv);
       const p2=document.createElement("p");
       renderTextoArriba(p2,f);
       if(f.lv>0) p2.appendChild(document.createTextNode(" " + textoLlegada(tv)));
       const p3=document.createElement("p"); p3.textContent=cargado(f);
-      const bd=document.createElement("span"); bd.className="badge"; bd.dataset.nom=nom; bd.hidden=true; bd.textContent="🚨 Aviso SMN"; h3.appendChild(bd);
+      const bd=document.createElement("span"); bd.className="badge"; bd.dataset.nom=nom; bd.hidden=true; bd.innerHTML=ic("alert")+"Aviso SMN"; h3.appendChild(bd);
       div.append(h3,p1,p2,p3); div.onclick=()=>{elegir(nom);abrirSheet("bal");}; lista.appendChild(div);
 
       L.circleMarker([la,lo],{radius:9,color:"#111",weight:1,fillColor:col(cv),fillOpacity:.95})
@@ -359,7 +389,7 @@ function seleccionarPorCoordenadas(lat, lon){
   }
   mapa.setView([m[2],m[3]],10);
   const km=Math.round(Math.sqrt(((m[2]-lat)*111)**2+((m[3]-lon)*111*Math.cos(lat*Math.PI/180))**2));
-  const nota=document.getElementById("ubi-nota"); nota.textContent=`📍 Balneario más cercano a tu ubicación: ${m[0]} (a ~${km} km)`; nota.hidden=false;
+  const nota=document.getElementById("ubi-nota"); nota.textContent=`Balneario más cercano a tu ubicación: ${m[0]} (a ~${km} km)`; nota.hidden=false;
   mostrar();
 }
 
@@ -403,12 +433,12 @@ function respaldoCuenca(f){
 
 function mostrar(){
   const f=FILAS.find(x=>x.b[0]===document.getElementById("sel").value); if(!f)return;
-  pintarChips(); actualizarBanner(); pintarAvisar();
+  pintarChips(); actualizarBanner();
   const [nom,rio,la,lo,,,,locSmn,tv]=f.b;
   const e=document.getElementById("estado");
   e.style.setProperty("--c",`var(${NIV[f.lv][1]})`); e.innerHTML="";
   const add=(tag,txt)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;e.appendChild(x);return x};
-  add("h2",`${nom}: ${NIV[f.lv][0]}`);
+  {const h2=add("h2"); h2.innerHTML=ic(LVICON[f.lv]); h2.appendChild(document.createTextNode(`${nom}: ${NIV[f.lv][0]}`));}
   add("p",MSJ[f.lv]);
   const pArr=add("p");
   renderTextoArriba(pArr,f);
@@ -625,10 +655,30 @@ function elegir(nom){const sel=document.getElementById("sel");sel.value=nom;try{
 function pintarChips(){const c=document.getElementById("chips"),act=document.getElementById("sel").value;c.innerHTML="";
   [...FILAS].sort((a,b)=>a.b[0].localeCompare(b.b[0])).forEach(f=>{const x=document.createElement("button");x.type="button";x.className="chip"+(f.b[0]===act?" act":"");
     x.style.setProperty("--c",`var(${NIV[f.lv][1]})`);x.textContent=f.b[0];x.onclick=()=>elegir(f.b[0]);c.appendChild(x);});}
-function actualizarBanner(){const f=selActual(),b=document.getElementById("banner");if(!f)return;
+function tipoAlerta(f){
   const n=SMN_ALERTAS[f.b[0]]||0;
-  b.style.setProperty("--c",`var(${NIV[f.lv][1]})`);b.style.color=(f.lv===1||f.lv===2)?"#111":"#fff";
-  b.textContent=`${f.b[0]}: ${NIV[f.lv][0]}`+(n?` · 🚨 ${n} aviso${n>1?"s":""} del SMN`:"");b.hidden=false;}
+  const t=f.lv>=3?"Peligro: salí del agua YA":f.lv===2?"Salí del agua, el río puede crecer":f.lv===1?"Atento: llueve en las sierras":"Aviso de tormenta del SMN";
+  return t+(f.lv>0&&n?" · aviso SMN":"");
+}
+function actualizarBanner(){
+  const b=document.getElementById("banner"); if(!FILAS.length)return;
+  const con=FILAS.filter(f=>f.lv>0||(SMN_ALERTAS[f.b[0]]||0)>0).sort((x,y)=>Math.max(y.lv,1)-Math.max(x.lv,1)||y.lv-x.lv);
+  b.innerHTML="";
+  const t=document.createElement("div");t.className="b-t";
+  if(!con.length){
+    b.style.setProperty("--c","var(--n0)");b.style.color="#fff";
+    t.innerHTML=ic("check");t.appendChild(document.createTextNode(`Todo en calma en los ${FILAS.length} ríos y playas`));b.appendChild(t);
+  }else{
+    const peor=Math.max(...con.map(f=>Math.max(f.lv,1)));
+    b.style.setProperty("--c",`var(${NIV[peor][1]})`);b.style.color=(peor===1||peor===2)?"#111":"#fff";
+    t.innerHTML=ic(LVICON[peor]);
+    t.appendChild(document.createTextNode((peor>=3?"PELIGRO":peor===2?"ALERTA":"ATENCIÓN")+(con.length===1?" en "+con[0].b[0]:` en ${con.length} lugares`)));
+    b.appendChild(t);
+    con.slice(0,2).forEach(f=>{const l=document.createElement("div");l.className="b-l";l.textContent=`${f.b[0]}: ${tipoAlerta(f)}`;b.appendChild(l);});
+    if(con.length>2){const l=document.createElement("div");l.className="b-l";l.textContent=`y ${con.length-2} más · tocá para ver todos`;b.appendChild(l);}
+  }
+  b.hidden=false;
+}
 function pintarBadges(){document.querySelectorAll(".badge").forEach(el=>{el.hidden=!(SMN_ALERTAS[el.dataset.nom]>0);});}
 async function avisoSMN(b){try{const loc=b[7]||b[0];
   const r=NATIVE?await smnNativo(loc):await fetch(`${PROXY}?target=smn&loc=${encodeURIComponent(loc)}`);
@@ -652,64 +702,79 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
   if(abierto){cerrarSheet();return;}
   if(p==="ubi")pedirUbicacion(); else abrirSheet(p);});
 document.getElementById("cerrar").onclick=cerrarSheet;
-document.getElementById("banner").onclick=()=>abrirSheet("bal");
+document.getElementById("banner").onclick=()=>abrirSheet("todos");
 window.addEventListener("resize",()=>mapa.invalidateSize());
 setTimeout(()=>mapa.invalidateSize(),300);
 
-// ===== Avisos en segundo plano (plugin Background Runner; corre aunque la app esté cerrada) =====
-const RUNNER="ar.alertacrecidascba.check";
-// En la app nativa el bridge inyecta los plugins. No se usa registerPlugin,
-// porque esta página es HTML estático y no carga el runtime como módulo.
-const BR=(CAP?.Plugins?.BackgroundRunner)||null;
-function favs(){try{return JSON.parse(localStorage.getItem("acc_avisar")||"[]");}catch(e){return [];}}
-function guardarFavs(a){try{localStorage.setItem("acc_avisar",JSON.stringify(a));}catch(e){}}
-function notaAvisos(msg){const el=document.getElementById("avisar-nota");if(el)el.textContent=msg;}
-function syncPrefs(){
-  if(!BR){notaAvisos("No se detectó el servicio de avisos nativos. Volvé a abrir la app Android.");return;}
-  const bal=B.filter(b=>favs().includes(b[0])).map(b=>({nom:b[0],rio:b[1],cabLat:b[4],cabLon:b[5],tv:b[6]}));
+// ===== Monitoreo permanente (servicio nativo Android con notificación fija) =====
+function plug(name){
+  const C=window.Capacitor; if(!C)return null;
+  if(C.Plugins&&C.Plugins[name])return C.Plugins[name];
+  if(typeof C.registerPlugin==="function"){try{return C.registerPlugin(name);}catch(e){}}
+  if(typeof C.nativePromise==="function")return new Proxy({},{get:(_,m)=>(o)=>C.nativePromise(name,m,o||{})});
+  return null;
+}
+const MON=NATIVE?plug("Monitor"):null;
+function monNota(t){const el=document.getElementById("mon-nota");if(el)el.textContent=t;}
+async function monEstado(){
+  const on=document.getElementById("mon-on"), st=document.getElementById("mon-estado");
+  if(!MON){on.disabled=true;on.checked=false;st.textContent="El monitoreo con la app cerrada funciona en la app de Android.";return;}
   try{
-    const pending=BR.dispatchEvent({label:RUNNER,event:"guardarPrefs",details:{bal,umbral:UMBRAL,suelo:SUELO_MOJADO}});
-    if(pending&&typeof pending.catch==="function") pending.catch(e=>notaAvisos("No se pudieron guardar las preferencias: "+(e.message||e)));
-  }catch(e){notaAvisos("Error al guardar preferencias: "+(e.message||e));}
+    const e=await MON.estado(); on.disabled=false; on.checked=!!e.activo;
+    st.textContent=e.activo?(e.notificaciones?"Activo: ves el estado de los ríos en una notificación fija.":"Activo, pero las notificaciones están bloqueadas. Tocá \"Ajustes de notificaciones\" y activalas."):"Desactivado: no te avisamos si la app está cerrada.";
+    document.getElementById("mon-bat").hidden=!!e.bateria||!e.activo;
+    document.getElementById("mon-bat-ok").hidden=!e.bateria||!e.activo;
+  }catch(err){st.textContent="No se pudo leer el estado del monitoreo: "+(err&&err.message||err);}
 }
-async function permisoAvisos(){
-  if(!BR)return false;
-  try{
-    const r=await BR.requestPermissions({apis:["notifications"]});
-    return !!(r&&r.notifications==="granted");
-  }catch(e){notaAvisos("No se pudo solicitar permiso de notificaciones: "+(e.message||e));return false;}
+async function monIniciar(){
+  if(!MON)return;
+  try{await MON.iniciar();try{localStorage.setItem("acc_mon","on");}catch(e){}}
+  catch(err){monNota("No se pudo activar: "+(err&&err.message||err));}
+  monEstado();
 }
-function pintarAvisar(){
-  const sel=document.getElementById("sel").value, cb=document.getElementById("avisar");
-  document.getElementById("avisar-nom").textContent=sel;
-  if(!BR){cb.disabled=true;cb.checked=false;
-    notaAvisos("No se detectó Background Runner. Revisá que la app esté compilada con el plugin nativo.");return;}
-  cb.disabled=false;
-  cb.checked=favs().includes(sel);
-  document.getElementById("avisar-lista").textContent=favs().length?"Te avisamos de: "+favs().join(", ")+".":"Todavía no elegiste ningún balneario para recibir avisos.";
-}
-document.getElementById("avisar").onchange=async function(){
-  const nom=document.getElementById("sel").value; let a=favs();
-  if(this.checked){
-    if(!(await permisoAvisos())){alert("Para recibir avisos tenés que permitir las notificaciones.");this.checked=false;return;}
-    if(!a.includes(nom))a.push(nom);
-  } else a=a.filter(x=>x!==nom);
-  guardarFavs(a);
-  syncPrefs();
-  pintarAvisar();
-  notaAvisos(this.checked?"Avisos activados para este balneario.":"Avisos desactivados para este balneario.");
+document.getElementById("mon-on").onchange=async function(){
+  if(!MON)return;
+  if(this.checked)await monIniciar();
+  else{try{await MON.detener();localStorage.setItem("acc_mon","off");}catch(e){} monEstado();}
 };
-document.getElementById("probar").onclick=async function(){
-  if(!BR){notaAvisos("El servicio de notificaciones no está disponible en esta compilación.");return;}
-  if(!(await permisoAvisos())){notaAvisos("Permití las notificaciones para poder hacer la prueba.");return;}
-  try{
-    const result=BR.dispatchEvent({label:RUNNER,event:"probar",details:{}});
-    if(result&&typeof result.catch==="function") result.catch(e=>notaAvisos("Falló la solicitud de prueba: "+(e.message||e)));
-    notaAvisos("Solicitud de notificación de prueba enviada al servicio de Android.");
-  }catch(e){notaAvisos("No se pudo solicitar la notificación: "+(e.message||e));}
+document.getElementById("mon-bat").onclick=async()=>{try{await MON.pedirBateria();}catch(e){monNota("No se pudo abrir el ajuste de batería.");} setTimeout(monEstado,2000);};
+document.getElementById("mon-ajustes").onclick=async()=>{if(!MON){monNota("Disponible en la app de Android.");return;}try{await MON.abrirAjustes();}catch(e){}};
+document.getElementById("mon-test").onclick=async()=>{
+  if(!MON){monNota("La prueba funciona en la app de Android.");return;}
+  try{await MON.probar();monNota("Listo: te mandamos una notificación de prueba. Si no llega, revisá los ajustes de notificaciones.");}
+  catch(e){monNota("No se pudo enviar la prueba: "+(e&&e.message||e));}
 };
-pintarAvisar(); syncPrefs();
-setInterval(()=>{cargar();if(irOn.checked)irOn.onchange();},10*60*1000);
+// Se activa solo al abrir la app (pide permiso de notificaciones la primera vez), salvo que lo hayas apagado.
+(function(){let pref=null;try{pref=localStorage.getItem("acc_mon");}catch(e){}
+  if(NATIVE&&pref!=="off")monIniciar();else monEstado();})();
+
+// ===== Actualizaciones de la app (versiones publicadas en GitHub Releases) =====
+const APP_VERSION="__APP_VERSION__", APP_REPO="__GITHUB_REPO__";
+document.getElementById("ver").textContent=APP_VERSION.startsWith("__")?"desarrollo":APP_VERSION;
+function vnum(v){return String(v).replace(/^v/,"").split(".").map(x=>parseInt(x,10)||0);}
+function esMayor(a,b){const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0;}return false;}
+async function buscarActualizacion(manual){
+  const res=document.getElementById("upd-res"), bar=document.getElementById("upd");
+  if(APP_REPO.startsWith("__")||APP_VERSION.startsWith("__")){if(manual)res.textContent="Versión de desarrollo: sin chequeo de actualizaciones.";return;}
+  try{
+    if(manual)res.textContent="Buscando…";
+    const r=await fetch(`https://api.github.com/repos/${APP_REPO}/releases/latest`,{headers:{"Accept":"application/vnd.github+json"}});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const j=await r.json(), nueva=j.tag_name, apk=(j.assets||[]).find(a=>/\.apk$/i.test(a.name));
+    if(esMayor(nueva,APP_VERSION)){
+      document.getElementById("upd-txt").textContent="Hay una versión nueva ("+String(nueva).replace(/^v/,"")+")";
+      document.getElementById("upd-btn").href=apk?apk.browser_download_url:j.html_url;
+      bar.hidden=false; if(manual)res.textContent="Hay una versión nueva: "+String(nueva).replace(/^v/,"")+". Tocá el botón azul de arriba.";
+    }else{bar.hidden=true;if(manual)res.textContent="Tenés la última versión ("+APP_VERSION+").";}
+  }catch(e){if(manual)res.textContent="No se pudo verificar ahora. Probá de nuevo con internet.";}
+}
+document.getElementById("upd-buscar").onclick=()=>buscarActualizacion(true);
+buscarActualizacion(false); setInterval(()=>buscarActualizacion(false),6*60*60*1000);
+
+// ===== Actualización constante =====
+document.getElementById("refrescar").onclick=()=>{cargar();buscarActualizacion(false);if(irOn.checked)irOn.onchange();};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){cargar();}});
+setInterval(()=>{cargar();if(irOn.checked)irOn.onchange();},5*60*1000);
 </script>
 </body>
 </html>
