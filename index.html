@@ -289,7 +289,7 @@ async function cargar(){
   const latCab=B.map(b=>b[4]), lonCab=B.map(b=>b[5]);
   const latReg=PUNTOS_SIERRAS.map(p=>p[1]), lonReg=PUNTOS_SIERRAS.map(p=>p[2]);
   const allLat=[...latCab,...latReg].join(","), allLon=[...lonCab,...lonReg].join(",");
-  const url=`https://api.open-meteo.com/v1/forecast?latitude=${allLat}&longitude=${allLon}&hourly=precipitation&past_days=4&forecast_days=1&timezone=America%2FArgentina%2FCordoba`;
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${allLat}&longitude=${allLon}&hourly=precipitation&past_days=4&forecast_days=2&timezone=America%2FArgentina%2FCordoba`;
   const lista=document.getElementById("lista");
   try{
     const r=await fetch(url);
@@ -402,7 +402,7 @@ function respaldoCuenca(f){
 function mostrar(){
   const f=FILAS.find(x=>x.b[0]===document.getElementById("sel").value); if(!f)return;
   pintarChips(); actualizarBanner(); pintarAvisar();
-  const [nom,rio,la,lo,,,,locSmn,tv]=f.b;
+  const [nom,rio,la,lo,,,tv,locSmn]=f.b;
   const e=document.getElementById("estado");
   e.style.setProperty("--c",`var(${NIV[f.lv][1]})`); e.innerHTML="";
   const add=(tag,txt)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;e.appendChild(x);return x};

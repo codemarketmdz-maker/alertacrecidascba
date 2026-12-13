@@ -14,7 +14,7 @@ function tag(s, n) { const m = new RegExp("<" + n + ">([\\s\\S]*?)</" + n + ">")
 async function revisarLluvia(p) {
   const estado = leer("estado", {});
   const lat = p.bal.map(b => b.cabLat).join(","), lon = p.bal.map(b => b.cabLon).join(",");
-  const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&hourly=precipitation&past_days=4&forecast_days=1&timezone=GMT");
+  const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&hourly=precipitation&past_days=4&forecast_days=2&timezone=GMT");
   let d = await r.json(); if (!Array.isArray(d)) d = [d];
   p.bal.forEach((b, i) => {
     const h = d[i] && d[i].hourly; if (!h) return;

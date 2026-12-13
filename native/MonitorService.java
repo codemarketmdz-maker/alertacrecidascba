@@ -160,7 +160,7 @@ public class MonitorService extends Service {
             lo.append(String.format(Locale.US, "%.4f", l.cLon));
         }
         String txt = get("https://api.open-meteo.com/v1/forecast?latitude=" + la + "&longitude=" + lo
-                + "&hourly=precipitation&past_days=4&forecast_days=1&timezone=GMT");
+                + "&hourly=precipitation&past_days=4&forecast_days=2&timezone=GMT");
         org.json.JSONArray arr = txt.trim().startsWith("[") ? new org.json.JSONArray(txt) : new org.json.JSONArray().put(new JSONObject(txt));
         SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.US);
         f.setTimeZone(TimeZone.getTimeZone("UTC"));
