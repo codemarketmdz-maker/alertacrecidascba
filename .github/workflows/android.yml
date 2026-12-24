@@ -1,4 +1,4 @@
-name: Compilar APK Android
+name: Compilar para Play Store
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -25,29 +25,18 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Instalar dependencias
         run: npm install
 
-      - name: Poner versión y repositorio dentro de la app
-        run: |
-          sed -i "s/__APP_VERSION__/${VERSION_NAME}/; s#__GITHUB_REPO__#${{ github.repository }}#" www/index.html
-          grep -n "const APP_VERSION" www/index.html
-
       - name: Clave de firma
-        id: firma
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-            echo "firmado=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::Falta el secreto KEYSTORE_BASE64. Se genera un APK de PRUEBA sin firma de producción (no sirve para actualizar la app instalada)."
-            echo "firmado=false" >> "$GITHUB_OUTPUT"
-          fi
+          test -n "$KEYSTORE_BASE64" || { echo "::error::Falta el secreto KEYSTORE_BASE64"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Crear plataforma Android
         run: npx cap add android
@@ -70,29 +59,12 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          if [ "${{ steps.firma.outputs.firmado }}" = "true" ]; then
-            ./gradlew assembleRelease --stacktrace
-          else
-            ./gradlew assembleDebug --stacktrace
-          fi
-
-      - name: Preparar APK
-        run: |
-          mkdir -p salida
-          cp "$(find android/app/build/outputs/apk -name '*.apk' | head -n 1)" salida/alertacrecidasCBA.apk
-          ls -la salida
+          ./gradlew bundleRelease assembleRelease --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: alertacrecidasCBA-apk
-          path: salida/alertacrecidasCBA.apk
+          name: alertacrecidasCBA
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
-
-      - name: Publicar versión (para que la app avise a quienes la tienen instalada)
-        if: steps.firma.outputs.firmado == 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v${{ env.VERSION_NAME }}
-          name: alertacrecidasCBA ${{ env.VERSION_NAME }}
-          files: salida/alertacrecidasCBA.apk
-          make_latest: true
