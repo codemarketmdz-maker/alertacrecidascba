@@ -22,13 +22,5 @@ En GitHub: Settings → Secrets and variables → Actions → New repository sec
 
 **Guardá `alertacrecidas.jks` y la contraseña en un lugar seguro.** Si se pierden, no se puede actualizar la app instalada.
 
-## 3. Compilar y publicar
-Cada push a `main` (o "Run workflow" en Actions) compila el APK, lo firma y lo publica en **Releases**.
-El repositorio tiene que ser **público** para que la app pueda consultar si hay versión nueva.
-
-## 4. Instalar y probar en el celular
-1. Instalá el APK. Al abrir la app, aceptá el permiso de **notificaciones**.
-2. Capas → Monitoreo permanente → "Permitir que funcione con el celular en reposo" → **Permitir**.
-3. "Enviar notificación de prueba": tiene que llegar con sonido.
-4. Deberías ver una notificación fija: verde "Todo en calma" o el aviso de alerta.
-5. En Xiaomi, Samsung, Huawei u Oppo: Ajustes → Apps → alertacrecidasCBA → Batería → "Sin restricciones" / "Permitir actividad en segundo plano".
+## 3. Publicar
+Ver `PLAYSTORE.md`.

@@ -91,10 +91,8 @@ a.creado{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(
       <h1>alerta<span>crecidas</span>CBA</h1>
       <div class="sub">Aviso preventivo, no oficial · <span id="hora"></span> <button class="ib" id="refrescar" type="button" aria-label="Actualizar ahora"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button></div>
     </div>
-    <a class="creado" href="https://wa.me/5492615117220?text=Hola%2C%20quiero%20info%20sobre%20alertacrecidasCBA" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a CodeMarket">
-      <span>Creado por<br><b>CodeMarket</b></span><span class="wa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10c.5 2 2.5 4 5 5l1.5-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2Z"/></svg></span></a>
+    <span class="creado"><span>By <b>CodeMarket</b></span></span>
   </header>
-  <div id="upd" hidden><span id="upd-txt">Hay una versión nueva</span><a id="upd-btn" href="#" target="_blank" rel="noopener">Actualizar</a></div>
   <div class="mapwrap">
     <div id="banner" hidden></div>
     <div id="mapa"></div>
@@ -137,32 +135,13 @@ a.creado{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(
         <div class="fila"><label><input type="checkbox" id="mon-on"> Vigilar los ríos aunque la app esté cerrada</label></div>
         <p id="mon-estado" style="margin:6px 0">Cargando…</p>
         <p class="ir-nota" style="margin:0 0 6px">Verás una notificación fija: verde si todo está en calma, o con el aviso si algún río o playa tiene alerta. Si el riesgo sube, suena y vibra.</p>
-        <button type="button" class="btn" id="mon-bat" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Permitir que funcione con el celular en reposo</button>
+        <button type="button" class="btn" id="mon-bat" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Abrir ajustes de batería</button>
         <span id="mon-bat-ok" class="ir-nota" hidden>Sin límite de batería: correcto.</span>
         <button type="button" class="btn" id="mon-test"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Enviar notificación de prueba</button>
         <button type="button" class="btn" id="mon-ajustes">Ajustes de notificaciones</button>
         <p id="mon-nota" class="ir-nota" style="margin-top:6px"></p></div>
-      <div class="senales"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Actualizaciones de la app</h3>
-        <p style="margin:0 0 6px">Versión instalada: <b id="ver"></b></p>
-        <button type="button" class="btn" id="upd-buscar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Buscar actualizaciones</button>
-        <p id="upd-res" class="ir-nota" style="margin-top:4px"></p></div>
-      <div class="acerca"><b>Acerca de</b><br>Lluvia: Open-Meteo en puntos de cabecera y grilla serrana. Amenazas y estaciones: INA-SGA. Avisos: SMN. Coordenadas y tiempos de viaje aproximados. Indicador de riesgo, no oficial: ante peligro seguí a Defensa Civil Córdoba, CIRSA/INA y SMN.</div>
-      <div id="donar-caja">
-        <button type="button" class="btn btn-don" id="don-abrir"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Donar</button></div>
-    </section>
-  </div>
-</div>
-<div class="modal" id="don" hidden role="dialog" aria-modal="true" aria-labelledby="don-t">
-  <div class="modal-c">
-    <button type="button" class="modal-x" id="don-x" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <h2 id="don-t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Apoyá este proyecto</h2>
-    <p>alertacrecidasCBA es <b>gratis</b> y la hacemos en <b>CodeMarket</b> para ayudar a prevenir tragedias en los ríos y playas de Córdoba: que cualquiera sepa a tiempo cuándo salir del agua.</p>
-    <p>Si te sirve y querés que sigamos creando apps útiles, podés colaborar con una donación voluntaria, de cualquier monto, desde tu banco o billetera virtual. ¡Muchas gracias!</p>
-    <div class="dato"><small>Alias</small><div class="v" id="don-alias">codemarket.mdz</div>
-      <button type="button" class="btn" data-copiar="don-alias"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copiar alias</button></div>
-    <div class="dato"><small>CVU</small><div class="v" id="don-cvu">0000003100055654212299</div>
-      <button type="button" class="btn" data-copiar="don-cvu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copiar CVU</button></div>
-    <p class="ir-nota" style="margin:0">Pegalo en la app de tu banco o billetera, en "Transferir".</p>
+      <div class="acerca"><b>Acerca de</b><br>Lluvia: Open-Meteo en puntos de cabecera y grilla serrana. Amenazas y estaciones: INA-SGA. Avisos: SMN. Coordenadas y tiempos de viaje aproximados. Indicador de riesgo, no oficial: ante peligro seguí a Defensa Civil Córdoba, CIRSA/INA y SMN.<br><br>App independiente de CodeMarket. <b>No representa ni está afiliada a ningún organismo del gobierno.</b><br>Fuentes: <a href="https://www.smn.gob.ar/alertas" target="_blank" rel="noopener">SMN</a> · <a href="https://www.ina.gob.ar" target="_blank" rel="noopener">INA</a> · <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a><br><a href="privacidad.html">Política de privacidad</a></div>
+      </section>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -772,48 +751,8 @@ document.getElementById("mon-test").onclick=async()=>{
 (function(){let pref=null;try{pref=localStorage.getItem("acc_mon");}catch(e){}
   if(NATIVE&&pref!=="off")monIniciar();else monEstado();})();
 
-// ===== Actualizaciones de la app (versiones publicadas en GitHub Releases) =====
-const APP_VERSION="__APP_VERSION__", APP_REPO="__GITHUB_REPO__";
-document.getElementById("ver").textContent=APP_VERSION.startsWith("__")?"desarrollo":APP_VERSION;
-function vnum(v){return String(v).replace(/^v/,"").split(".").map(x=>parseInt(x,10)||0);}
-function esMayor(a,b){const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0;}return false;}
-async function buscarActualizacion(manual){
-  const res=document.getElementById("upd-res"), bar=document.getElementById("upd");
-  if(APP_REPO.startsWith("__")||APP_VERSION.startsWith("__")){if(manual)res.textContent="Versión de desarrollo: sin chequeo de actualizaciones.";return;}
-  try{
-    if(manual)res.textContent="Buscando…";
-    const r=await fetch(`https://api.github.com/repos/${APP_REPO}/releases/latest`,{headers:{"Accept":"application/vnd.github+json"}});
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    const j=await r.json(), nueva=j.tag_name, apk=(j.assets||[]).find(a=>/\.apk$/i.test(a.name));
-    if(esMayor(nueva,APP_VERSION)){
-      document.getElementById("upd-txt").textContent="Hay una versión nueva ("+String(nueva).replace(/^v/,"")+")";
-      document.getElementById("upd-btn").href=apk?apk.browser_download_url:j.html_url;
-      bar.hidden=false; if(manual)res.textContent="Hay una versión nueva: "+String(nueva).replace(/^v/,"")+". Tocá el botón azul de arriba.";
-    }else{bar.hidden=true;if(manual)res.textContent="Tenés la última versión ("+APP_VERSION+").";}
-  }catch(e){if(manual)res.textContent="No se pudo verificar ahora. Probá de nuevo con internet.";}
-}
-document.getElementById("upd-buscar").onclick=()=>buscarActualizacion(true);
-buscarActualizacion(false); setInterval(()=>buscarActualizacion(false),6*60*60*1000);
-
-// ===== Donar =====
-const don=document.getElementById("don");
-document.getElementById("don-abrir").onclick=()=>{don.hidden=false;};
-document.getElementById("don-x").onclick=()=>{don.hidden=true;};
-don.addEventListener("click",e=>{if(e.target===don)don.hidden=true;});
-document.querySelectorAll("[data-copiar]").forEach(btn=>{
-  const original=btn.innerHTML;
-  btn.onclick=()=>{
-    const txt=document.getElementById(btn.dataset.copiar).textContent.trim();
-    const ok=()=>{btn.innerHTML=ic("check")+" ¡Copiado!";setTimeout(()=>{btn.innerHTML=original;},2000);};
-    const respaldo=()=>{try{const t=document.createElement("textarea");t.value=txt;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();
-      const hecho=document.execCommand("copy");document.body.removeChild(t);
-      if(hecho)ok();else{btn.textContent="Mantené apretado el número para copiar";}}catch(e){btn.textContent="Mantené apretado el número para copiar";}};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok).catch(respaldo);else respaldo();
-  };
-});
-
 // ===== Actualización constante =====
-document.getElementById("refrescar").onclick=()=>{cargar();buscarActualizacion(false);if(irOn.checked)irOn.onchange();};
+document.getElementById("refrescar").onclick=()=>{cargar();if(irOn.checked)irOn.onchange();};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){cargar();}});
 setInterval(()=>{cargar();if(irOn.checked)irOn.onchange();},5*60*1000);
 </script>

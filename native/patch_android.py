@@ -23,7 +23,6 @@ perms = [
     "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
     "android.permission.RECEIVE_BOOT_COMPLETED",
     "android.permission.WAKE_LOCK",
-    "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
 ]
 add = "".join(f'    <uses-permission android:name="{p}" />\n' for p in perms if p not in t)
 t = t.replace("<application", add + "    <application", 1)
